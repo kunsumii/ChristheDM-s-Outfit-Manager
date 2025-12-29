@@ -27,3 +27,7 @@ In an actor's token configuration area, goto the Appearance and you will see "La
 
 Warning
 By using this module, you accept that you are okay with AI being used to assist in the creation of the module. 
+
+
+https://github.com/user-attachments/assets/7e462d45-d68a-44ac-8a64-f683a44ebacb
+
