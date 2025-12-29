@@ -1,0 +1,151 @@
+<form class="lta-om-root" autocomplete="off">
+  <header class="lta-om-header">
+    <div class="lta-om-title">
+      <span class="lta-om-title-main">OUTFIT MANAGER</span>
+      <span class="lta-om-title-sub">Auto-add layers when an Item with the same name is equipped</span>
+    </div>
+
+    <div class="lta-om-controls">
+      <div class="lta-om-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input type="text" class="lta-om-search-input" name="search" placeholder="Search outfits..." value="{{search}}" autocomplete="off"/>
+      </div>
+
+      <div class="lta-om-controls-right">
+        <button type="button" class="lta-om-btn" data-action="addOutfit" title="Add Outfit">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          <span>Add Outfit</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lta-om-body">
+    <aside class="lta-om-sidebar">
+      <div class="lta-om-sidebar-head">
+        <span class="lta-om-sidebar-title">Tabs</span>
+        <button type="button" class="lta-om-icon" data-action="addTab" title="Create Tab">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="lta-om-tabs">
+        <div class="lta-om-tab-row lta-om-tab-row--all" data-tabid="all">
+          <button type="button" class="lta-om-tab" data-action="selectTab" data-tab="all" title="Show all outfits">
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>All</span>
+          </button>
+        </div>
+
+        {{#each tabs as |t idx|}}
+        <div class="lta-om-tab-row" data-tabid="{{t.id}}">
+          <button type="button" class="lta-om-tab" data-action="selectTab" data-tab="{{t.id}}" title="{{t.name}}">
+            <i class="fa-solid fa-folder" aria-hidden="true"></i>
+            <span class="lta-om-tab-name">{{t.name}}</span>
+          </button>
+
+          <div class="lta-om-tab-actions">
+            <button type="button" class="lta-om-icon" data-action="renameTab" title="Rename tab">
+              <i class="fa-solid fa-pen" aria-hidden="true"></i>
+            </button>
+            {{#if t.deletable}}
+            <button type="button" class="lta-om-icon danger" data-action="deleteTab" title="Delete tab">
+              <i class="fa-solid fa-trash" aria-hidden="true"></i>
+            </button>
+            {{/if}}
+          </div>
+
+          <input type="hidden" name="tabs.{{idx}}.id" value="{{t.id}}"/>
+          <input type="hidden" name="tabs.{{idx}}.name" value="{{t.name}}"/>
+        </div>
+        {{/each}}
+      </nav>
+
+      <div class="lta-om-sidebar-note">
+        <div class="lta-om-note-title">How it works</div>
+        <div class="lta-om-note-body">If an Actor equips an Item whose <b>name exactly matches</b> an Outfit name, the Outfit layer is added automatically. Unequipping removes it.</div>
+      </div>
+    </aside>
+
+    <section class="lta-om-content">
+      <div class="lta-om-list">
+        {{#each outfits as |o idx|}}
+        <div class="lta-om-card" data-idx="{{idx}}" data-name="{{o.name}}" data-tab="{{o.tabId}}">
+          <button type="button" class="lta-om-preview lta-om-preview-large" data-action="preview" title="Preview">
+            <img class="lta-om-preview-img" {{#if o.src}}src="{{o.src}}" style="display:block"{{else}}style="display:none"{{/if}} alt="{{o.name}} preview"/>
+            <div class="lta-om-preview-fallback {{#if o.src}}is-hidden{{/if}}">
+              <i class="fa-solid fa-image" aria-hidden="true"></i>
+            </div>
+            <div class="lta-om-preview-badge">PREVIEW</div>
+          </button>
+
+          <div class="lta-om-card-fields">
+            <div class="lta-om-row">
+              <div class="lta-om-field name">
+                <label>Name</label>
+                <input type="text" name="outfits.{{idx}}.name" value="{{o.name}}" placeholder="Tux" autocomplete="off"/>
+              </div>
+              <div class="lta-om-field height">
+                <label>Height</label>
+                <input type="number" name="outfits.{{idx}}.height" value="{{o.height}}" step="1"/>
+              </div>
+            </div>
+
+            <div class="lta-om-field src">
+              <label>Image / Spritesheet</label>
+              <div class="lta-om-src-row">
+                <input type="text" name="outfits.{{idx}}.src" value="{{o.src}}" placeholder="modules/.../your.png" autocomplete="off"/>
+                <button type="button" class="lta-om-icon" data-action="browse" title="Browse">
+                  <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lta-om-card-actions">
+            <div class="lta-om-move">
+              <button type="button" class="lta-om-icon" data-action="move" title="Move to tab">
+                <i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i>
+              </button>
+
+              <select class="lta-om-move-select" data-action="moveSelect" aria-label="Move outfit to tab">
+                {{#each o.tabOptions as |opt|}}
+                  <option value="{{opt.id}}" {{#if opt.selected}}selected{{/if}}>{{opt.name}}</option>
+                {{/each}}
+              </select>
+
+              <input type="hidden" name="outfits.{{idx}}.tabId" value="{{o.tabId}}"/>
+            </div>
+
+            <div class="lta-om-actions-right">
+              <button type="button" class="lta-om-icon" data-action="makeItem" title="Make Item">
+                <i class="fa-solid fa-hammer" aria-hidden="true"></i>
+              </button>
+
+              <button type="button" class="lta-om-icon danger" data-action="delete" title="Delete Outfit">
+                <i class="fa-solid fa-trash" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        {{/each}}
+
+        <div class="lta-om-empty {{#unless noResults}}is-hidden{{/unless}}">
+          <div class="lta-om-empty-title">No matches</div>
+          <div class="lta-om-empty-sub">Try a different search.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="lta-om-footer">
+    <button type="submit" class="lta-om-btn primary">
+      <i class="fa-solid fa-save" aria-hidden="true"></i>
+      <span>Save</span>
+    </button>
+    <button type="button" class="lta-om-btn" data-action="close">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      <span>Close</span>
+    </button>
+  </footer>
+</form>

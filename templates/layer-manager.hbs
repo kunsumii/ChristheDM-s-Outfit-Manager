@@ -1,0 +1,105 @@
+<form class="lta-form" autocomplete="off">
+  <header class="lta-header">
+    <h2>Layered Token Art</h2>
+    <p class="notes">Add extra image/spritesheet layers to this token. Layers are sorted by <strong>Height</strong> (higher draws on top, lower draws underneath). If the base token is animated via Pokemon Assets spritesheets, layers will follow the same frame/direction by matching the base frame rectangle.</p>
+  </header>
+
+  <div class="form-group lta-enable">
+    <label>Enable Layering</label>
+    <div class="form-fields">
+      <input type="checkbox" name="enabled" {{#if enabled}}checked{{/if}}>
+    </div>
+  </div>
+
+  <hr>
+
+  <section class="lta-layers">
+    <h3>Layers</h3>
+
+    <table class="lta-table">
+      <thead>
+        <tr>
+          <th class="col-vis"></th>
+          <th class="col-h">Height</th>
+          <th class="col-src">Image / Spritesheet Path</th>
+          <th class="col-actions"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="lta-row lta-base" data-layer="base">
+          <td class="vis">
+            <span class="tag">Base</span>
+          </td>
+          <td>
+            <input type="number" value="0" disabled>
+          </td>
+          <td>
+            <input type="text" value="{{baseSrc}}" disabled>
+          </td>
+          <td class="actions">
+            
+          </td>
+        </tr>
+
+        {{#each layers as |layer idx|}}
+        {{#if layer.outfit}}
+        <tr class="lta-row lta-row-outfit" data-idx="{{idx}}">
+          <td class="vis">
+            <button type="button" class="icon lta-vis" data-action="toggleVis" title="Toggle visibility">
+              <i class="fa-solid {{#if layer.visible}}fa-eye{{else}}fa-eye-slash{{/if}}"></i>
+            </button>
+            <input type="hidden" name="layers.{{idx}}.visible" value="{{#if layer.visible}}1{{else}}0{{/if}}">
+          </td>
+          <td>
+            <span class="lta-readonly-num">{{layer.height}}</span>
+            <input type="hidden" name="layers.{{idx}}.height" value="{{layer.height}}">
+          </td>
+          <td>
+            <div class="src-wrap">
+              <span class="lta-readonly-src" title="{{layer.src}}">{{layer.src}}</span>
+              <input type="hidden" name="layers.{{idx}}.src" value="{{layer.src}}">
+            </div>
+            <input type="hidden" name="layers.{{idx}}.outfit" value="{{layer.outfit}}">
+          </td>
+          <td class="actions">
+            <span class="tag outfit">Outfit</span>
+            <span class="tag outfit-name" title="Added automatically from equipped item">{{layer.outfit}}</span>
+          </td>
+        </tr>
+        {{else}}
+        <tr class="lta-row" data-idx="{{idx}}">
+          <td class="vis">
+            <button type="button" class="icon lta-vis" data-action="toggleVis" title="Toggle visibility">
+              <i class="fa-solid {{#if layer.visible}}fa-eye{{else}}fa-eye-slash{{/if}}"></i>
+            </button>
+            <input type="hidden" name="layers.{{idx}}.visible" value="{{#if layer.visible}}1{{else}}0{{/if}}">
+          </td>
+          <td>
+            <input type="number" name="layers.{{idx}}.height" value="{{layer.height}}" step="1">
+          </td>
+          <td>
+            <div class="src-wrap">
+              <input type="text" name="layers.{{idx}}.src" value="{{layer.src}}" placeholder="modules/.../your.png">
+              <button type="button" class="browse" data-action="browse" title="Browse"><i class="fa-solid fa-folder-open"></i></button>
+            </div>
+          </td>
+          <td class="actions">
+            <button type="button" class="icon" data-action="delete" title="Remove"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+        {{/if}}
+        {{/each}}
+      </tbody>
+    </table>
+
+    <div class="lta-actions-row">
+      <button type="button" class="add" data-action="add"><i class="fa-solid fa-plus"></i> Add Layer</button>
+      <button type="button" class="sort" data-action="sort"><i class="fa-solid fa-arrow-down-a-z"></i> Sort by Height</button>
+    </div>
+  </section>
+
+  <footer class="lta-footer">
+    <button type="submit" class="save"><i class="fa-solid fa-save"></i> Save</button>
+    <button type="button" class="close" data-action="close">Close</button>
+  </footer>
+</form>

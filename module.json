@@ -1,0 +1,29 @@
+{
+  "id": "layered-token-art",
+  "title": "ChristheDM's Outfit Manager",
+  "description": "A sleek Outfit Manager + Layered Token Art system for FoundryVTT v13. Create reusable outfit layers, auto-apply them by equipping matching items, and manage token art layers with height, visibility, and spritesheet support.",
+  "version": "1.1.2",
+  "authors": [
+    {
+      "name": "ChrisTheDM"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "relationships": {
+    "requires": [
+      {
+        "id": "pokemon-assets",
+        "type": "module"
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/layered-token-art.js"
+  ],
+  "styles": [
+    "styles/layered-token-art.css"
+  ]
+}
