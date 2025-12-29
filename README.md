@@ -1,3 +1,5 @@
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Q5Q6UAODC)
+
 # ChristheDM-s-Outfit-Manager
 This module is used to create Outfits for sprite-based tokens. Press the "G" key or look in the token controls for a button to open the Outfit Manager. 
 
